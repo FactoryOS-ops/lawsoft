@@ -1,0 +1,52 @@
+# Kannada labels. Have a native speaker at the firm review these before launch.
+"kn:entity.client": { text: "ಕಕ್ಷಿದಾರ" }
+"kn:entities.client": { text: "ಕಕ್ಷಿದಾರರು" }
+"kn:entity.case": { text: "ಪ್ರಕರಣ" }
+"kn:entities.case": { text: "ಪ್ರಕರಣಗಳು" }
+"kn:entity.hearing": { text: "ವಿಚಾರಣೆ" }
+"kn:entities.hearing": { text: "ವಿಚಾರಣೆಗಳು" }
+"kn:entity.task": { text: "ಕೆಲಸ" }
+"kn:entities.task": { text: "ಕೆಲಸಗಳು" }
+"kn:entity.document": { text: "ದಾಖಲೆ" }
+"kn:entities.document": { text: "ದಾಖಲೆಗಳು" }
+"kn:entity.payment": { text: "ಪಾವತಿ" }
+"kn:entities.payment": { text: "ಪಾವತಿಗಳು" }
+"kn:field.case.court": { text: "ನ್ಯಾಯಾಲಯ" }
+"kn:field.case.case_number": { text: "ಪ್ರಕರಣ ಸಂಖ್ಯೆ" }
+"kn:field.case.case_type": { text: "ಪ್ರಕರಣದ ವಿಧ" }
+"kn:field.case.judge": { text: "ನ್ಯಾಯಾಧೀಶರು" }
+"kn:field.case.filing_date": { text: "ದಾಖಲಿಸಿದ ದಿನಾಂಕ" }
+"kn:field.case.next_hearing_date": { text: "ಮುಂದಿನ ವಿಚಾರಣೆ" }
+"kn:field.case.assigned_lawyer": { text: "ವಕೀಲರು" }
+"kn:field.case.opposite_party": { text: "ಎದುರು ಪಕ್ಷ" }
+"kn:field.case.fee_agreed": { text: "ಒಪ್ಪಿದ ಶುಲ್ಕ" }
+"kn:field.case.fees_paid": { text: "ಪಾವತಿಸಿದ ಶುಲ್ಕ" }
+"kn:field.case.balance": { text: "ಬಾಕಿ" }
+"kn:state.case.enquiry": { text: "ವಿಚಾರಿಕೆ" }
+"kn:state.case.filing": { text: "ದಾಖಲಾತಿ" }
+"kn:state.case.notice": { text: "ನೋಟಿಸ್" }
+"kn:state.case.evidence": { text: "ಸಾಕ್ಷ್ಯ" }
+"kn:state.case.arguments": { text: "ವಾದ" }
+"kn:state.case.judgment": { text: "ತೀರ್ಪು" }
+"kn:state.case.disposed": { text: "ಇತ್ಯರ್ಥ" }
+"kn:state.hearing.scheduled": { text: "ನಿಗದಿಯಾಗಿದೆ" }
+"kn:state.hearing.heard": { text: "ವಿಚಾರಣೆ ಮುಗಿದಿದೆ" }
+"kn:state.hearing.adjourned": { text: "ಮುಂದೂಡಲಾಗಿದೆ" }
+"kn:option.case_type.civil": { text: "ಸಿವಿಲ್" }
+"kn:option.case_type.criminal": { text: "ಕ್ರಿಮಿನಲ್" }
+"kn:option.case_type.family": { text: "ಕೌಟುಂಬಿಕ" }
+"kn:option.case_type.property": { text: "ಆಸ್ತಿ" }
+"kn:option.case_type.consumer": { text: "ಗ್ರಾಹಕ" }
+"kn:feed.hearing_note": { text: "ನಿಮ್ಮ ವಕೀಲರಿಂದ ಮಾಹಿತಿ" }
+"kn:feed.hearing": { text: "ವಿಚಾರಣೆಗಳು" }
+"kn:feed.document": { text: "ಹಂಚಿಕೊಂಡ ದಾಖಲೆಗಳು" }
+"kn:feed.payment": { text: "ಸ್ವೀಕರಿಸಿದ ಪಾವತಿಗಳು" }
+"kn:ui.my_cases": { text: "ನನ್ನ ಪ್ರಕರಣಗಳು" }
+"kn:ui.sign_out": { text: "ಹೊರಬನ್ನಿ" }
+"kn:ui.download": { text: "ಡೌನ್‌ಲೋಡ್" }
+"kn:ui.notifications": { text: "ಸೂಚನೆಗಳು" }
+"kn:ui.stage": { text: "ಹಂತ" }
+"kn:ui.fees": { text: "ಶುಲ್ಕ" }
+"kn:ui.details": { text: "ವಿವರಗಳು" }
+"kn:ui.nothing_yet": { text: "ಇನ್ನೂ ಏನೂ ಇಲ್ಲ" }
+"kn:ui.today": { text: "ಇಂದು" }

@@ -1,0 +1,17 @@
+hearing_soon.in_app.en: { body: "{{case.title}}: {{hearing.purpose}} on {{hearing.date}} at {{hearing.time}}, {{hearing.court}}" }
+hearing_soon.email.en: { subject: "Hearing on {{hearing.date}}: {{case.title}}", body: "{{case.title}}\n\n{{hearing.purpose}} on {{hearing.date}} at {{hearing.time}}\nCourt: {{hearing.court}}\nCourt hall: {{hearing.court_hall}}" }
+client_hearing.in_app.en: { body: "Your next hearing is on {{hearing.date}} at {{hearing.time}}, {{hearing.court}}" }
+client_hearing.email.en: { subject: "Your hearing is on {{hearing.date}}", body: "Dear {{client.name}},\n\nYour next hearing is on {{hearing.date}} at {{hearing.time}}.\nCourt: {{hearing.court}}\n\nPlease call {{case.assigned_lawyer}} if you need to speak before then.\n\n{{firm.name}}" }
+client_hearing.in_app.kn: { body: "ನಿಮ್ಮ ಮುಂದಿನ ವಿಚಾರಣೆ {{hearing.date}} ರಂದು {{hearing.time}} ಕ್ಕೆ, {{hearing.court}}" }
+client_hearing.email.kn: { subject: "ನಿಮ್ಮ ವಿಚಾರಣೆ {{hearing.date}} ರಂದು", body: "{{client.name}},\n\nನಿಮ್ಮ ಮುಂದಿನ ವಿಚಾರಣೆ {{hearing.date}} ರಂದು {{hearing.time}} ಕ್ಕೆ ಇದೆ.\nನ್ಯಾಯಾಲಯ: {{hearing.court}}\n\n{{firm.name}}" }
+client_update.in_app.en: { body: "{{case.assigned_lawyer}} shared an update on your case" }
+client_update.email.en: { subject: "An update on your case", body: "Dear {{client.name}},\n\n{{case.assigned_lawyer}} has shared an update on your case. Sign in to the client portal to read it.\n\n{{firm.name}}" }
+client_update.in_app.kn: { body: "ನಿಮ್ಮ ಪ್ರಕರಣದ ಬಗ್ಗೆ {{case.assigned_lawyer}} ಹೊಸ ಮಾಹಿತಿ ಹಂಚಿಕೊಂಡಿದ್ದಾರೆ" }
+task_assigned.in_app.en: { body: "New task: {{task.title}}, due {{task.due_date}}" }
+task_due.in_app.en: { body: "Due today: {{task.title}}" }
+task_due.email.en: { subject: "Due today: {{task.title}}", body: "{{task.title}}\nCase: {{case.title}}\n\n{{task.details}}" }
+task_overdue.in_app.en: { body: "Overdue: {{task.title}} ({{task.assigned_to}}), due {{task.due_date}}" }
+document_shared.in_app.en: { body: "A new document is ready for you: {{document.title}}" }
+document_shared.email.en: { subject: "A document has been shared with you", body: "Dear {{client.name}},\n\nA document has been added to your case. Sign in to the client portal to download it.\n\n{{firm.name}}" }
+payment_received.in_app.en: { body: "We received your payment of {{payment.amount}}. Receipt {{payment.receipt_no}}" }
+payment_received.email.en: { subject: "Payment received, receipt {{payment.receipt_no}}", body: "Dear {{client.name}},\n\nWe received {{payment.amount}} on {{payment.date}}.\nReceipt: {{payment.receipt_no}}\n\nThank you.\n\n{{firm.name}}" }

@@ -1,0 +1,8 @@
+# What a law firm keeps records of. Nothing here is known to the code.
+client:       { label: Client, plural: Clients, icon: person, order: 2, sensitive: true, title: "{{name}}" }
+case:         { label: Case, plural: Cases, icon: file, order: 1, sensitive: true, title: "{{client}} v. {{opposite_party}} · {{case_number}}", links: [{ label: Check status on eCourts, url: "https://services.ecourts.gov.in/" }] }
+hearing:      { label: Hearing, plural: Hearings, icon: gavel, order: 3, title: "{{purpose}}, {{date}}" }
+hearing_note: { label: Hearing note, plural: Hearing notes, icon: note, order: 4, sensitive: true, title: "Note: {{hearing}}" }
+task:         { label: Task, plural: Tasks, icon: check, order: 5, title: "{{title}}" }
+document:     { label: Document, plural: Documents, icon: paper, order: 6, sensitive: true, title: "{{title}}", share_files_when: shared_with_client }
+payment:      { label: Payment, plural: Payments, icon: rupee, order: 7, title: "{{receipt_no}} · {{amount}}" }

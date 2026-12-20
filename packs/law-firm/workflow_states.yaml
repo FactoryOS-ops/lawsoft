@@ -1,0 +1,13 @@
+case.enquiry:   { label: Enquiry, order: 1, initial: true }
+case.filing:    { label: Filing, order: 2 }
+case.notice:    { label: Notice, order: 3, require: [case_number, next_hearing_date] }
+case.evidence:  { label: Evidence, order: 4 }
+case.arguments: { label: Arguments, order: 5 }
+case.judgment:  { label: Judgment, order: 6 }
+case.disposed:  { label: Disposed, order: 7, final: true, require: [outcome, disposal_date] }
+hearing.scheduled: { label: Scheduled, order: 1, initial: true }
+hearing.heard:     { label: Heard, order: 2, final: true }
+hearing.adjourned: { label: Adjourned, order: 3, final: true }
+task.open:        { label: Open, order: 1, initial: true }
+task.in_progress: { label: In progress, order: 2 }
+task.done:        { label: Done, order: 3, final: true }

@@ -1,0 +1,65 @@
+client.name:          { label: Full name, type: text, order: 1, required: true, searchable: true }
+client.client_type:   { label: Client type, type: enum, enum: client_type, order: 2, default: individual, filterable: true }
+client.guardian_name: { label: "Father's or spouse's name", type: text, order: 3, help: Used in affidavits and bonds }
+client.age:           { label: Age, type: number, order: 4, min: 0, max: 120 }
+client.occupation:    { label: Occupation, type: text, order: 5 }
+client.phone:         { label: Phone, type: text, order: 6, required: true, searchable: true, pattern: "^\\+?[0-9 -]{8,16}$", pattern_help: "Enter a phone number, such as 98450 12345" }
+client.email:         { label: Email, type: text, order: 7, searchable: true, pattern: "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$", pattern_help: Enter a valid email address }
+client.address:       { label: Address, type: longtext, order: 8 }
+client.notes:         { label: Internal notes, type: longtext, order: 9, help: Never shown to the client }
+
+case.client:            { label: Client, type: link, to: client, order: 1, required: true, filterable: true }
+case.opposite_party:    { label: Opposite party, type: text, order: 2, required: true, searchable: true }
+case.our_side:          { label: We appear for, type: enum, enum: side, order: 3, default: petitioner }
+case.case_type:         { label: Case type, type: enum, enum: case_type, order: 4, required: true, filterable: true }
+case.case_number:       { label: Case number, type: text, order: 5, searchable: true, unique: true, required_unless: { field: _state, op: in, value: [enquiry, filing] }, help: "Given by the court after filing, such as O.S. 1204/2026" }
+case.cnr_number:        { label: CNR number, type: text, order: 6, searchable: true, unique: true, pattern: "^[A-Z]{4}[0-9]{12}$", pattern_help: "16 characters: 4 capital letters, then 12 digits" }
+case.court:             { label: Court, type: enum, enum: court, order: 7, filterable: true, required_unless: { field: _state, op: eq, value: enquiry } }
+case.court_hall:        { label: Court hall, type: text, order: 8 }
+case.judge:             { label: Judge, type: text, order: 9 }
+case.filing_date:       { label: Filing date, type: date, order: 10 }
+case.next_hearing_date: { label: Next hearing, type: date, order: 11, filterable: true, required_unless: { field: _state, op: in, value: [enquiry, filing, disposed] } }
+case.assigned_lawyer:   { label: Lead lawyer, type: user, order: 12, required: true, assigns: true, default: $me, filterable: true }
+case.junior_lawyer:     { label: Assisting lawyer, type: user, order: 13, assigns: true }
+case.summary:           { label: Summary, type: longtext, order: 14, searchable: true }
+case.fee_agreed:        { label: Fee agreed, type: money, order: 15 }
+case.fees_paid:         { label: Fees paid, type: computed, formula: sum(payment.amount), result: money, order: 16 }
+case.balance:           { label: Balance, type: computed, formula: fee_agreed - sum(payment.amount), result: money, order: 17 }
+case.outcome:           { label: Outcome, type: enum, enum: outcome, order: 18 }
+case.disposal_date:     { label: Disposal date, type: date, order: 19 }
+
+hearing.case:    { label: Case, type: link, to: case, order: 1, required: true }
+hearing.date:    { label: Date, type: date, order: 2, required: true, filterable: true }
+hearing.time:    { label: Time, type: text, order: 3, default: "10:30", pattern: "^([01][0-9]|2[0-3]):[0-5][0-9]$", pattern_help: "Use 24-hour time, such as 14:30" }
+hearing.purpose: { label: Purpose, type: enum, enum: hearing_purpose, order: 4, required: true, default: hearing }
+hearing.court:   { label: Court, type: enum, enum: court, order: 5 }
+hearing.court_hall: { label: Court hall, type: text, order: 6 }
+hearing.item_number: { label: Item number, type: text, order: 7, help: Position in the cause list }
+
+hearing_note.hearing:       { label: Hearing, type: link, to: hearing, order: 1, required: true }
+hearing_note.case:          { label: Case, type: link, to: case, order: 2, help: Filled in from the hearing }
+hearing_note.note:          { label: What happened, type: longtext, order: 3, required: true, searchable: true, help: For the firm only }
+hearing_note.next_date:     { label: Next hearing date, type: date, order: 4 }
+hearing_note.next_purpose:  { label: Next hearing is for, type: enum, enum: hearing_purpose, order: 5, default: hearing }
+hearing_note.visible_to_client: { label: Share an update with the client, type: bool, order: 6 }
+hearing_note.client_update: { label: Update for the client, type: longtext, order: 7, required_when: { field: visible_to_client, op: eq, value: true }, help: Plain language. This is all the client sees. }
+
+task.title:       { label: Task, type: text, order: 1, required: true, searchable: true }
+task.case:        { label: Case, type: link, to: case, order: 2 }
+task.assigned_to: { label: Assigned to, type: user, order: 3, required: true, assigns: true, default: $me }
+task.due_date:    { label: Due, type: date, order: 4, required: true, filterable: true }
+task.priority:    { label: Priority, type: enum, enum: priority, order: 5, default: normal, filterable: true }
+task.details:     { label: Details, type: longtext, order: 6 }
+
+document.title:    { label: Title, type: text, order: 1, required: true, searchable: true }
+document.case:     { label: Case, type: link, to: case, order: 2, required: true }
+document.doc_type: { label: Document type, type: enum, enum: doc_type, order: 3, filterable: true }
+document.file:     { label: File, type: file, order: 4, required: true }
+document.shared_with_client: { label: Share with the client, type: bool, order: 5, filterable: true }
+
+payment.case:       { label: Case, type: link, to: case, order: 1, required: true }
+payment.amount:     { label: Amount, type: money, order: 2, required: true, min: 1 }
+payment.date:       { label: Date received, type: date, order: 3, required: true, default: $today, filterable: true }
+payment.mode:       { label: Mode, type: enum, enum: payment_mode, order: 4, required: true, default: upi }
+payment.receipt_no: { label: Receipt number, type: text, order: 5, required: true, searchable: true, unique: true }
+payment.remarks:    { label: Remarks, type: text, order: 6 }

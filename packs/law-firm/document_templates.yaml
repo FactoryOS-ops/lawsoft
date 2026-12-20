@@ -1,0 +1,6 @@
+# Each file in templates/ is an ordinary Word document with {{placeholders}}.
+vakalatnama:     { label: Vakalatnama, entity: case, doc_type: vakalatnama, output: [docx, pdf], roles: [admin, lawyer, junior, clerk], file: vakalatnama.docx }
+indemnity_bond:  { label: Indemnity bond, entity: case, doc_type: bond, output: [docx, pdf], roles: [admin, lawyer, junior, clerk], file: indemnity_bond.docx }
+affidavit:       { label: Verifying affidavit, entity: case, doc_type: affidavit, output: [docx, pdf], roles: [admin, lawyer, junior, clerk], file: affidavit.docx }
+engagement:      { label: Engagement letter, entity: case, doc_type: letter, output: [docx, pdf], roles: [admin, lawyer], file: engagement.docx }
+receipt:         { label: Fee receipt, entity: payment, doc_type: receipt, output: [pdf, docx], roles: [admin], file: receipt.docx }

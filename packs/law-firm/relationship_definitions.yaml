@@ -1,0 +1,9 @@
+# client_path: a client may reach this record through the link (enforced in the database).
+# scope_path:  someone assigned to the parent is also assigned to this record.
+case.client:          { to: client, label_many: Cases, client_path: true, order: 1 }
+hearing.case:         { to: case, label_many: Hearings, client_path: true, scope_path: true, order: 1 }
+hearing_note.case:    { to: case, label_many: Hearing notes, client_path: true, scope_path: true, order: 2 }
+hearing_note.hearing: { to: hearing, label_many: Notes, scope_path: true, order: 1 }
+task.case:            { to: case, label_many: Tasks, scope_path: true, order: 3 }
+document.case:        { to: case, label_many: Documents, client_path: true, scope_path: true, order: 4 }
+payment.case:         { to: case, label_many: Payments, client_path: true, scope_path: true, order: 5 }

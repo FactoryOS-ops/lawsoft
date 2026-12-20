@@ -1,0 +1,30 @@
+# Each action is limited to rows that are: own, assigned (to me, or on a case assigned to me), or all.
+admin.client:       { actions: { view: all, create: all, edit: all, delete: all, export: all } }
+admin.case:         { actions: { view: all, create: all, edit: all, delete: all, export: all } }
+admin.hearing:      { actions: { view: all, create: all, edit: all, delete: all, export: all } }
+admin.hearing_note: { actions: { view: all, create: all, edit: all, delete: all, export: all } }
+admin.task:         { actions: { view: all, create: all, edit: all, delete: all, export: all } }
+admin.document:     { actions: { view: all, create: all, edit: all, delete: all, export: all } }
+admin.payment:      { actions: { view: all, create: all, edit: all, delete: all, export: all } }
+
+lawyer.client:       { actions: { view: all, create: all, edit: all } }
+lawyer.case:         { actions: { view: [own, assigned], create: all, edit: assigned } }
+lawyer.hearing:      { actions: { view: assigned, create: assigned, edit: assigned, delete: assigned } }
+lawyer.hearing_note: { actions: { view: assigned, create: assigned, edit: assigned } }
+lawyer.task:         { actions: { view: [own, assigned], create: all, edit: [own, assigned], delete: own } }
+lawyer.document:     { actions: { view: assigned, create: assigned, edit: assigned, delete: own } }
+lawyer.payment:      { actions: { view: assigned } }
+
+junior.client:       { actions: { view: all } }
+junior.case:         { actions: { view: assigned, edit: assigned }, hide: [fee_agreed, fees_paid, balance], readonly: [assigned_lawyer, junior_lawyer] }
+junior.hearing:      { actions: { view: assigned, create: assigned, edit: assigned } }
+junior.hearing_note: { actions: { view: assigned, create: assigned, edit: own } }
+junior.task:         { actions: { view: [own, assigned], create: all, edit: [own, assigned] } }
+junior.document:     { actions: { view: assigned, create: assigned, edit: own } }
+
+clerk.client:       { actions: { view: all, create: all, edit: all } }
+clerk.case:         { actions: { view: all, create: all, edit: all }, hide: [fee_agreed, fees_paid, balance] }
+clerk.hearing:      { actions: { view: all, create: all, edit: all, delete: own } }
+clerk.hearing_note: { actions: { view: all } }
+clerk.task:         { actions: { view: [own, assigned], create: all, edit: [own, assigned] } }
+clerk.document:     { actions: { view: all, create: all, edit: all, delete: own } }

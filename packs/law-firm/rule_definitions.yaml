@@ -1,0 +1,75 @@
+note_updates_case:
+  label: A hearing note sets the case's next hearing date
+  entity: hearing_note
+  "on": created
+  when: [{ field: next_date, op: not_empty }]
+  actions: [{ type: set_field, target: case, field: next_hearing_date, value: "{{next_date}}" }]
+note_schedules_hearing:
+  label: A hearing note adds the next hearing to the diary
+  entity: hearing_note
+  "on": created
+  when: [{ field: next_date, op: not_empty }]
+  actions: [{ type: create_record, entity: hearing, values: { case: "{{case}}", date: "{{next_date}}", purpose: "{{next_purpose}}", court: "{{hearing.court}}", court_hall: "{{hearing.court_hall}}" } }]
+disposed_clears_date:
+  label: A disposed case has no next hearing
+  entity: case
+  "on": transition
+  to_state: disposed
+  actions: [{ type: set_field, field: next_hearing_date, value: null }]
+note_tells_client:
+  label: Tell the client about a shared update
+  entity: hearing_note
+  "on": saved
+  when: [{ field: visible_to_client, op: eq, value: true }, { field: client_update, op: changed }]
+  actions: [{ type: notify, to: [client], message: client_update, channels: [in_app, email] }]
+hearing_three_days:
+  label: Three days before a hearing
+  entity: hearing
+  "on": date
+  date_field: date
+  offset_days: -3
+  when: [{ field: _state, op: eq, value: scheduled }]
+  actions: [{ type: notify, to: [case.assigned_lawyer, case.junior_lawyer], message: hearing_soon, channels: [in_app] }]
+hearing_tomorrow:
+  label: One day before a hearing
+  entity: hearing
+  "on": date
+  date_field: date
+  offset_days: -1
+  when: [{ field: _state, op: eq, value: scheduled }]
+  actions:
+    - { type: notify, to: [case.assigned_lawyer, case.junior_lawyer, "role:clerk"], message: hearing_soon, channels: [in_app, email] }
+    - { type: notify, to: [client], message: client_hearing, channels: [in_app, email] }
+task_assigned:
+  label: Tell someone about a new task
+  entity: task
+  "on": saved
+  when: [{ field: assigned_to, op: changed }]
+  actions: [{ type: notify, to: [assigned_to], message: task_assigned, channels: [in_app] }]
+task_due:
+  label: Task due today
+  entity: task
+  "on": date
+  date_field: due_date
+  offset_days: 0
+  when: [{ field: _state, op: ne, value: done }]
+  actions: [{ type: notify, to: [assigned_to], message: task_due, channels: [in_app, email] }]
+task_overdue:
+  label: Task one day overdue
+  entity: task
+  "on": date
+  date_field: due_date
+  offset_days: 1
+  when: [{ field: _state, op: ne, value: done }]
+  actions: [{ type: notify, to: [assigned_to, "role:admin"], message: task_overdue, channels: [in_app] }]
+document_shared:
+  label: Tell the client about a shared document
+  entity: document
+  "on": saved
+  when: [{ field: shared_with_client, op: eq, value: true }, { field: shared_with_client, op: changed }]
+  actions: [{ type: notify, to: [client], message: document_shared, channels: [in_app, email] }]
+payment_received:
+  label: Thank the client for a payment
+  entity: payment
+  "on": created
+  actions: [{ type: notify, to: [client], message: payment_received, channels: [in_app, email] }]

@@ -1,0 +1,9 @@
+client_type: { label: Client type }
+side: { label: Side }
+case_type: { label: Case type }
+court: { label: Court }
+hearing_purpose: { label: Hearing purpose }
+outcome: { label: Outcome }
+priority: { label: Priority }
+doc_type: { label: Document type }
+payment_mode: { label: Payment mode }

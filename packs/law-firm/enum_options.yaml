@@ -1,0 +1,44 @@
+client_type.individual: { label: Individual, order: 1 }
+client_type.company: { label: Company, order: 2 }
+side.petitioner: { label: Petitioner or plaintiff, order: 1 }
+side.respondent: { label: Respondent or defendant, order: 2 }
+case_type.civil: { label: Civil, order: 1 }
+case_type.criminal: { label: Criminal, order: 2 }
+case_type.family: { label: Family, order: 3 }
+case_type.property: { label: Property, order: 4 }
+case_type.consumer: { label: Consumer, order: 5 }
+court.karnataka_hc: { label: "High Court of Karnataka, Bengaluru", order: 1 }
+court.city_civil: { label: "City Civil Court, Bengaluru", order: 2 }
+court.family_court: { label: "Family Court, Bengaluru", order: 3 }
+court.magistrate: { label: "Magistrate Court, Bengaluru", order: 4 }
+court.consumer_commission: { label: "District Consumer Commission, Bengaluru", order: 5 }
+court.rural_civil: { label: "District Court, Bengaluru Rural", order: 6 }
+hearing_purpose.first_hearing: { label: First hearing, order: 1 }
+hearing_purpose.hearing: { label: Hearing, order: 2 }
+hearing_purpose.written_statement: { label: Written statement, order: 3 }
+hearing_purpose.evidence: { label: Evidence, order: 4 }
+hearing_purpose.cross: { label: Cross-examination, order: 5 }
+hearing_purpose.arguments: { label: Arguments, order: 6 }
+hearing_purpose.orders: { label: Orders, order: 7 }
+hearing_purpose.judgment: { label: Judgment, order: 8 }
+outcome.won: { label: Decided in our favour, order: 1 }
+outcome.partly: { label: Partly in our favour, order: 2 }
+outcome.lost: { label: Decided against us, order: 3 }
+outcome.settled: { label: Settled, order: 4 }
+outcome.withdrawn: { label: Withdrawn, order: 5 }
+priority.high: { label: High, order: 1 }
+priority.normal: { label: Normal, order: 2 }
+priority.low: { label: Low, order: 3 }
+doc_type.vakalatnama: { label: Vakalatnama, order: 1 }
+doc_type.pleading: { label: Pleading, order: 2 }
+doc_type.affidavit: { label: Affidavit, order: 3 }
+doc_type.bond: { label: Bond, order: 4 }
+doc_type.evidence: { label: Evidence, order: 5 }
+doc_type.order: { label: Court order, order: 6 }
+doc_type.letter: { label: Letter, order: 7 }
+doc_type.receipt: { label: Receipt, order: 8 }
+doc_type.other: { label: Other, order: 9 }
+payment_mode.upi: { label: UPI, order: 1 }
+payment_mode.bank: { label: Bank transfer, order: 2 }
+payment_mode.cheque: { label: Cheque, order: 3 }
+payment_mode.cash: { label: Cash, order: 4 }

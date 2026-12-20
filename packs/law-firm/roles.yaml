@@ -1,0 +1,5 @@
+admin:  { label: Firm admin, admin: true }
+lawyer: { label: Lawyer }
+junior: { label: Junior lawyer }
+clerk:  { label: Clerk }
+client: { label: Client, portal: true }

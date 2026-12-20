@@ -1,0 +1,33 @@
+# First matching role wins, in the order listed here.
+admin:
+  order: 1
+  tiles:
+    - { report: hearings_today, show: list, wide: true, empty: No hearings today }
+    - { report: cases_by_stage, show: bars }
+    - { report: fees_pending, show: bars }
+    - { report: hearings_week, show: list, wide: true, empty: Nothing listed in the next 7 days }
+    - { report: tasks_overdue, show: list, alert: true, empty: Nothing is overdue }
+    - { report: hearings_unrecorded, show: list, alert: true, empty: Every past hearing is recorded }
+lawyer:
+  order: 2
+  tiles:
+    - { report: hearings_today, show: list, wide: true, empty: No hearings today }
+    - { report: tasks_mine, show: list, empty: You have no open tasks }
+    - { report: cases_by_stage, show: bars }
+    - { report: hearings_week, show: list, wide: true, empty: Nothing listed in the next 7 days }
+    - { report: hearings_unrecorded, show: list, alert: true, empty: Every past hearing is recorded }
+junior:
+  order: 3
+  tiles:
+    - { report: hearings_today, show: list, wide: true, empty: No hearings today }
+    - { report: tasks_mine, show: list, empty: You have no open tasks }
+    - { report: hearings_unrecorded, show: list, alert: true, empty: Every past hearing is recorded }
+    - { report: hearings_week, show: list, wide: true, empty: Nothing listed in the next 7 days }
+clerk:
+  order: 4
+  tiles:
+    - { report: hearings_today, show: list, wide: true, empty: No hearings today }
+    - { report: hearings_unrecorded, show: list, alert: true, empty: Every past hearing is recorded }
+    - { report: tasks_mine, show: list, empty: You have no open tasks }
+    - { report: hearings_week, show: list, wide: true, empty: Nothing listed in the next 7 days }
+    - { report: cases_by_stage, show: bars }

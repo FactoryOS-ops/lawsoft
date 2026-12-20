@@ -1,0 +1,60 @@
+# Navigation, lists, forms and the client portal. A field left out of a form still appears, under "Other details".
+nav:
+  items:
+    - { type: dashboard }
+    - { type: diary, view: hearing.diary }
+    - { type: list, entity: case }
+    - { type: list, entity: client }
+    - { type: list, entity: task }
+    - { type: list, entity: document }
+    - { type: list, entity: payment }
+    - { type: reports }
+
+hearing.diary: { entity: hearing, label: Hearing diary, date_field: date, columns: [time, case, purpose, court, court_hall, item_number] }
+
+case.list:    { entity: case, columns: [court, assigned_lawyer, next_hearing_date, _state], filters: [_state, case_type, court, assigned_lawyer], default_filters: { _state: [enquiry, filing, notice, evidence, arguments, judgment] }, sort: next_hearing_date, related_sort: -_created, mobile: [next_hearing_date, _state] }
+client.list:  { entity: client, columns: [phone, email, client_type], filters: [client_type], sort: title, mobile: [phone] }
+hearing.list: { entity: hearing, columns: [case, time, court, _state], filters: [_state, date], sort: -date, related_sort: -date, mobile: [case, _state] }
+hearing_note.list: { entity: hearing_note, columns: [note, next_date, visible_to_client], sort: -_created, related_sort: -_created, mobile: [note] }
+task.list:    { entity: task, columns: [case, assigned_to, priority, due_date, _state], filters: [_state, priority, assigned_to], default_filters: { _state: [open, in_progress] }, sort: due_date, related_sort: due_date, mobile: [due_date, _state] }
+document.list: { entity: document, columns: [case, doc_type, file, shared_with_client], filters: [doc_type, shared_with_client], sort: -_created, related_sort: -_created, mobile: [doc_type, file] }
+payment.list: { entity: payment, columns: [case, date, mode, amount], filters: [date], sort: -date, related_sort: -date, mobile: [date, amount] }
+
+client.form:
+  entity: client
+  sections:
+    - { label: Contact, fields: [name, client_type, phone, email, address] }
+    - { label: Details for documents, fields: [guardian_name, age, occupation] }
+    - { label: Internal, fields: [notes] }
+case.form:
+  entity: case
+  highlights: [next_hearing_date, court, balance]
+  sections:
+    - { label: Parties, fields: [client, opposite_party, our_side, case_type] }
+    - { label: Court, fields: [case_number, cnr_number, court, court_hall, judge, filing_date, next_hearing_date] }
+    - { label: People, fields: [assigned_lawyer, junior_lawyer] }
+    - { label: Summary, fields: [summary] }
+    - { label: Fees, fields: [fee_agreed, fees_paid, balance] }
+    - { label: Outcome, fields: [outcome, disposal_date], collapse_if_empty: true }
+hearing.form:
+  entity: hearing
+  sections:
+    - { label: When, fields: [case, date, time, purpose] }
+    - { label: Where, fields: [court, court_hall, item_number] }
+hearing_note.form:
+  entity: hearing_note
+  sections:
+    - { label: The hearing, fields: [hearing, case, note] }
+    - { label: What is next, fields: [next_date, next_purpose] }
+    - { label: For the client, fields: [visible_to_client, client_update] }
+
+portal:
+  entity: case
+  highlights: [next_hearing_date, court, assigned_lawyer]
+  details: [case_number, case_type, judge, filing_date, opposite_party]
+  money: [fee_agreed, fees_paid, balance]
+  feeds:
+    - { entity: hearing_note, label: Updates from your lawyer, body: client_update, style: updates }
+    - { entity: hearing, label: Hearings, columns: [purpose, court, court_hall], date: date, style: rows, sort: -date }
+    - { entity: document, label: Shared documents, columns: [doc_type], file: file, style: rows }
+    - { entity: payment, label: Payments received, columns: [receipt_no, mode, amount], date: date, style: rows, sort: -date, after_money: true }

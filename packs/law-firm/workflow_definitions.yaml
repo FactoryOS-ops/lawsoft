@@ -1,0 +1,3 @@
+case: { label: Case stages }
+hearing: { label: Hearing status }
+task: { label: Task status }

@@ -1,0 +1,32 @@
+# Starting point for Render. Set DATABASE_URL to the Supabase session-pooler or direct connection string.
+# API_URL is read when the web app is built, so rebuild the web service if it changes.
+services:
+  - type: web
+    name: lawsoft-web
+    runtime: node
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start:web
+    envVars:
+      - { key: NODE_ENV, value: production }
+      - { key: API_URL, fromService: { type: pserv, name: lawsoft-api, property: hostport } }
+  - type: pserv
+    name: lawsoft-api
+    runtime: node
+    buildCommand: npm ci
+    startCommand: npm run migrate && npm run start:api
+    disk: { name: files, mountPath: /data, sizeGB: 10 }
+    envVars: &env
+      - { key: NODE_ENV, value: production }
+      - { key: DATA_DIR, value: /data }
+      - { key: DATABASE_URL, sync: false }
+      - { key: LAWSOFT_SECRET, sync: false }
+      - { key: SMTP_URL, sync: false }
+      - { key: MAIL_FROM, sync: false }
+      - { key: APP_URL, sync: false }
+  - type: worker
+    name: lawsoft-worker
+    runtime: node
+    buildCommand: npm ci
+    startCommand: npm run start:worker
+    disk: { name: backups, mountPath: /data, sizeGB: 5 }
+    envVars: *env

@@ -1,0 +1,20 @@
+case.enquiry>filing:     { roles: [admin, lawyer, junior, clerk] }
+case.filing>notice:      { roles: [admin, lawyer, junior, clerk] }
+case.notice>evidence:    { roles: [admin, lawyer] }
+case.evidence>arguments: { roles: [admin, lawyer] }
+case.arguments>judgment: { roles: [admin, lawyer] }
+case.judgment>disposed:  { roles: [admin, lawyer] }
+case.arguments>evidence: { label: Reopen evidence, roles: [admin, lawyer] }
+case.enquiry>disposed:   { label: Close enquiry, roles: [admin, lawyer] }
+case.notice>disposed:    { label: Dispose early, roles: [admin, lawyer] }
+case.evidence>disposed:  { label: Dispose early, roles: [admin, lawyer] }
+case.arguments>disposed: { label: Dispose early, roles: [admin, lawyer] }
+case.disposed>evidence:  { label: Reopen case, roles: [admin] }
+hearing.scheduled>heard:     { label: Mark as heard, roles: [admin, lawyer, junior, clerk] }
+hearing.scheduled>adjourned: { label: Mark as adjourned, roles: [admin, lawyer, junior, clerk] }
+hearing.heard>scheduled:     { label: Undo, roles: [admin, lawyer, clerk] }
+hearing.adjourned>scheduled: { label: Undo, roles: [admin, lawyer, clerk] }
+task.open>in_progress: { label: Start, roles: [admin, lawyer, junior, clerk] }
+task.open>done:        { label: Mark as done, roles: [admin, lawyer, junior, clerk] }
+task.in_progress>done: { label: Mark as done, roles: [admin, lawyer, junior, clerk] }
+task.done>open:        { label: Reopen, roles: [admin, lawyer, junior, clerk] }

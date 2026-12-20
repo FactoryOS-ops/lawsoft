@@ -1,0 +1,55 @@
+{
+  "name": "lawsoft",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "tsx scripts/dev.ts",
+    "build": "next build web",
+    "start:web": "next start web",
+    "start:api": "tsx server/api.ts",
+    "start:worker": "tsx server/worker.ts",
+    "migrate": "tsx scripts/migrate.ts",
+    "config": "tsx scripts/config.ts",
+    "firm": "tsx scripts/firm.ts",
+    "templates": "tsx scripts/make-templates.ts",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p web",
+    "test": "tsx --test --test-concurrency=1 tests/*.test.ts"
+  },
+  "dependencies": {
+    "@expo-google-fonts/noto-serif": "^0.4.2",
+    "@fontsource-variable/anek-kannada": "^5.3.1",
+    "@fontsource-variable/anek-latin": "^5.3.1",
+    "@hono/node-server": "^2.1.13",
+    "@xmldom/xmldom": "^0.9.12",
+    "docxtemplater": "^3.71.3",
+    "hono": "^5.0.3",
+    "next": "^16.5.3",
+    "nodemailer": "^10.6.8",
+    "pdfkit": "^0.21.0",
+    "pg": "^8.23.1",
+    "pizzip": "^3.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsx": "^4.23.16",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pdfkit": "^0.17.7",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "docx": "^9.18.0",
+    "embedded-postgres": "17.12.0-beta.19",
+    "typescript": "^7.1.2"
+  },
+  "allowScripts": {
+    "@embedded-postgres/darwin-arm64@17.12.0-beta.19": true
+  }
+}

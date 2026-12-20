@@ -1,0 +1,7 @@
+# What a client sees. An entity or field that is not listed here is never sent to a client.
+client:       { fields: [name, phone, email, address] }
+case:         { show_state: true, fields: [client, opposite_party, case_type, case_number, court, court_hall, judge, filing_date, next_hearing_date, assigned_lawyer, fee_agreed, fees_paid, balance, outcome, disposal_date] }
+hearing:      { show_state: true, fields: [case, date, time, purpose, court, court_hall] }
+hearing_note: { when: [{ field: visible_to_client, op: eq, value: true }], fields: [case, client_update] }
+document:     { when: [{ field: shared_with_client, op: eq, value: true }], fields: [case, title, doc_type, file] }
+payment:      { fields: [case, amount, date, mode, receipt_no] }
